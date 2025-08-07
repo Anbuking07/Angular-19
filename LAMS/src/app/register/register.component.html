@@ -1,0 +1,91 @@
+<form class="container" [formGroup]="registerform" (ngSubmit)="onsubmit()">
+    <h1>Register Form</h1>
+
+    <div class="firstname">
+        <input type="text" class="firstname" name="Firstname" placeholder="First Name" formControlName="Firstname" autocomplete="off">
+        <div *ngIf="registerform.get('Firstname')?.invalid && registerform.get('Firstname')?.touched" class="message">
+        <small *ngIf="registerform.get('Firstname')?.errors?.['required']">Firstname is Required</small>
+        </div>
+    </div>
+        
+    <div class="lastname">
+        <input type="text" class="lastname" name="Lastname" placeholder="Last Name" formControlName="Lastname" autocomplete="off">
+        <div *ngIf="registerform.get('Lastname')?.invalid && registerform.get('Lastname')?.touched" class="message">
+            <small *ngIf="registerform.get('Lastname')?.errors?.['required']">lastname is Required</small>
+        </div>
+    </div>
+
+    <div class="email">
+        <input type="email" class="email" name="email" placeholder="E-Mail" formControlName="EMail" autocomplete="off">
+        <div *ngIf="registerform.get('EMail')?.invalid && registerform.get('EMail')?.touched" class="message">
+            <small *ngIf="registerform.get('EMail')?.errors?.['required']">Email is Required</small>
+            <small *ngIf="registerform.get('EMail')?.errors?.['email']">Invalid Email Format</small>
+        </div>
+    </div>
+
+    <div class="password">
+        <input type="password" class="password" name="password" placeholder="Password" formControlName="Password" autocomplete="off">
+        <div *ngIf="registerform.get('Password')?.invalid && registerform.get('Password')?.touched">
+            <small *ngIf="registerform.get('Password')?.errors?.['required']">Password Required</small>
+            <small *ngIf="registerform.get('Password')?.errors?.['minlength']">Minimum 4 Characters Required</small>
+            <small *ngIf="registerform.get('Password')?.errors?.['pattern']">Invalid Password Format</small>
+        </div>
+    </div>
+    
+    <div class="dob">
+        <input type="text" class="dob" name="Dob" placeholder="Date of Birth" formControlName="Dob" autocomplete="off">
+        <div *ngIf="registerform.get('Dob')?.invalid && registerform.get('Dob')?.touched" class="message">
+            <small *ngIf="registerform.get('Dob')?.errors?.['required']">Date of Birth is Required</small>
+        </div>
+    </div>
+
+    <div class="degree">
+        <input type="text" class="degree" name="Qualification" placeholder="Qualification" formControlName="Qualification" autocomplete="off">
+        <div *ngIf="registerform.get('Qualification')?.invalid && registerform.get('Qualification')?.touched" class="message">
+            <small *ngIf="registerform.get('Qualification')?.errors?.['required']">Qualification is Required</small>
+        </div>
+    </div>
+
+    <div class="phone">
+        <input type="text" class="phone" name="Phone" placeholder="Phone Number" formControlName="Phone" autocomplete="off">
+        <div *ngIf="registerform.get('Phone')?.invalid && registerform.get('Phone')?.touched" class="message">
+            <small *ngIf="registerform.get('Phone')?.errors?.['required']">Mobile Number is Required</small>
+            <small *ngIf="registerform.get('Phone')?.errors?.['minlength']">Maximum 10 Characters Required</small>
+            <small *ngIf="registerform.get('Phone')?.errors?.['maxlength']">Invalid Format </small>
+        </div>
+    </div>
+
+     <div class="address">
+        <input type="text" class="address" name="Address" placeholder="Address" formControlName="Address" autocomplete="off">
+        <div *ngIf="registerform.get('Address')?.invalid && registerform.get('Address')?.touched" class="message">
+            <small *ngIf="registerform.get('Address')?.errors?.['required']">Address is Required</small>
+        </div>
+     </div>
+
+    <button type="submit" [disabled]="registerform.invalid">Register</button>
+    <p>{{message}}</p>
+</form>
+
+
+    <!-- <div class="role">
+        <input type="text" class="role" name="Role" placeholder="Designation Role" formControlName="Role" autocomplete="off">            <div *ngIf="registerform.get('Role')?.invalid && registerform.get('Role')?.touched" class="message">
+            <small *ngIf="registerform.get('Role')?.errors?.['required']">Role is Required</small>
+        </div>
+    </div> -->
+
+    <!-- <div class="blood">
+        <select name="Blood Group" class="blood" formControlName="BloodGroup">
+            <option value="">Blood Group</option>
+            <option value="A+ve"  class="options">A+ve</option>
+            <option value="A-ve"  class="options">A-ve</option>
+            <option value="B+ve"  class="options">B+ve</option>
+            <option value="B-ve"  class="options">B-ve</option>
+            <option value="O+ve"  class="options">O+ve</option>
+            <option value=">O-ve" class="options">O-ve</option>
+            <option value="AB+ve" class="options">AB+ve</option>
+            <option value="AB-ve" class="options">AB-ve</option>
+        </select>
+        <div *ngIf="registerform.get('BloodGroup')?.invalid && registerform.get('BloodGroup')?.touched" class="message">
+            <small *ngIf="registerform.get('BloodGroup')?.errors?.['required']">Blood Group is Required</small>
+        </div>
+    </div> -->
